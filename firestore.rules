@@ -1,0 +1,111 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTranslation(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.sourceText is string && data.sourceText.size() >= 1 && data.sourceText.size() <= 5000 &&
+             data.translatedText is string && data.translatedText.size() >= 1 && data.translatedText.size() <= 8000 &&
+             data.sourceLangCode is string && data.sourceLangCode.size() >= 2 && data.sourceLangCode.size() <= 10 &&
+             data.targetLangCode is string && data.targetLangCode.size() >= 2 && data.targetLangCode.size() <= 10 &&
+             data.mode in ['LIVE', 'DIALOGUE', 'MAPS'] &&
+             data.favorite is bool;
+    }
+
+    function isValidDocAnalysis(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 255 &&
+             data.mimeType is string && data.mimeType.size() >= 1 && data.mimeType.size() <= 120 &&
+             data.targetLangCode is string && data.targetLangCode.size() >= 2 && data.targetLangCode.size() <= 10 &&
+             data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 12000 &&
+             data.translatedSummary is string && data.translatedSummary.size() >= 1 && data.translatedSummary.size() <= 12000;
+    }
+
+    match /users/{userId}/translations/{translationId} {
+      allow get: if isOwner(userId) && isValidId(translationId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(translationId) &&
+                       incoming().userId == userId &&
+                       incoming().keys().hasAll([
+                         'userId', 'sourceText', 'translatedText',
+                         'sourceLangCode', 'targetLangCode', 'mode',
+                         'favorite', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'sourceText', 'translatedText',
+                         'sourceLangCode', 'targetLangCode', 'mode',
+                         'favorite', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidTranslation(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(translationId) &&
+                       isValidTranslation(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(translationId);
+    }
+
+    match /users/{userId}/docAnalyses/{analysisId} {
+      allow get: if isOwner(userId) && isValidId(analysisId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(analysisId) &&
+                       incoming().userId == userId &&
+                       incoming().keys().hasAll([
+                         'userId', 'fileName', 'mimeType',
+                         'targetLangCode', 'summary', 'translatedSummary',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'fileName', 'mimeType',
+                         'targetLangCode', 'summary', 'translatedSummary',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidDocAnalysis(incoming());
+
+      allow update: if false;
+      allow delete: if isOwner(userId) && isValidId(analysisId);
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "VocaLive",
+  "description": "Application de traduction en direct en temps réel avec reconnaissance vocale et synthèse vocale automatique.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

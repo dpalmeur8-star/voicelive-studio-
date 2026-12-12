@@ -1,0 +1,96 @@
+<resources>
+    <string name="app_name">VocaLive</string>
+
+    <!-- Navigation -->
+    <string name="nav_live">En direct</string>
+    <string name="nav_dialogue">Dialogue</string>
+    <string name="nav_docs">Docs</string>
+    <string name="nav_explore">Carte</string>
+    <string name="nav_history">Historique</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_headline">VocaLive Studio</string>
+    <string name="auth_subtitle">Traduction vocale en temps réel, synthèse vocale automatique, analyse de documents et exploration Google Maps propulsées par Gemini et synchronisées dans le cloud.</string>
+    <string name="auth_feature_live">Voix en direct &amp; lecture vocale auto</string>
+    <string name="auth_feature_docs">Analyse PDF, Word, Excel &amp; PowerPoint</string>
+    <string name="auth_feature_maps">Lieux vérifiés avec Google Maps</string>
+    <string name="auth_feature_sync">Historique chiffré et synchronisé</string>
+    <string name="action_sign_in_google">Continuer avec Google</string>
+    <string name="action_sign_out">Se déconnecter</string>
+
+    <!-- Language Controls -->
+    <string name="cd_swap_languages">Inverser les langues source et cible</string>
+    <string name="label_source_language">Langue source</string>
+    <string name="label_target_language">Langue cible</string>
+    <string name="title_select_language">Choisir une langue</string>
+
+    <!-- Live Translation Stage -->
+    <string name="label_listening_now">Écoute en cours…</string>
+    <string name="label_translating_now">Traduction Gemini en direct…</string>
+    <string name="label_speaking_now">Lecture vocale…</string>
+    <string name="placeholder_source_speech">Appuyez sur le micro et parlez ou saisissez du texte…</string>
+    <string name="placeholder_target_translation">La traduction Gemini apparaîtra ici en streaming et sera lue à haute voix.</string>
+    <string name="hint_type_text">Saisissez une phrase à traduire…</string>
+    <string name="action_translate">Traduire</string>
+    <string name="action_clear">Effacer</string>
+    <string name="cd_toggle_keyboard">Basculer entre saisie vocale et clavier</string>
+    <string name="cd_start_listening">Démarrer l\'écoute vocale en direct</string>
+    <string name="cd_stop_listening">Arrêter l\'écoute vocale</string>
+    <string name="cd_replay_tts">Écouter la traduction à haute voix</string>
+    <string name="cd_stop_tts">Arrêter la lecture vocale</string>
+    <string name="cd_copy_translation">Copier la traduction</string>
+    <string name="cd_save_favorite">Ajouter aux favoris</string>
+    <string name="cd_remove_favorite">Retirer des favoris</string>
+    <string name="msg_copied_clipboard">Traduction copiée dans le presse-papiers</string>
+
+    <!-- TTS & Speech Settings -->
+    <string name="label_auto_speak">Lecture vocale auto</string>
+    <string name="label_continuous_mode">Écoute continue</string>
+    <string name="label_speech_rate">Vitesse vocale</string>
+    <string name="label_tts_unavailable">Synthèse vocale indisponible pour cette langue sur cet appareil</string>
+    <string name="label_tts_ready">Synthèse vocale native prête</string>
+    <string name="label_mic_permission_title">Accès au microphone requis</string>
+    <string name="label_mic_permission_desc">Autorisez le microphone pour traduire votre voix en temps réel. Vous pouvez aussi saisir du texte au clavier.</string>
+    <string name="action_grant_mic">Autoriser le micro</string>
+
+    <!-- Quick Phrases -->
+    <string name="label_quick_phrases">Phrases rapides</string>
+
+    <!-- Dialogue Mode -->
+    <string name="title_dialogue_mode">Mode Dialogue face-à-face</string>
+    <string name="subtitle_dialogue_mode">Chaque interlocuteur parle dans sa langue : traduction Gemini et lecture vocale automatiques.</string>
+    <string name="label_speaker_a">Interlocuteur A</string>
+    <string name="label_speaker_b">Interlocuteur B</string>
+    <string name="cd_flip_top_panel">Retourner le panneau supérieur pour l\'interlocuteur en face</string>
+    <string name="empty_dialogue_title">Démarrez une conversation</string>
+    <string name="empty_dialogue_body">Appuyez sur le micro d\'un des deux interlocuteurs pour traduire et prononcer sa phrase en direct.</string>
+
+    <!-- Document Analyzer -->
+    <string name="title_docs_mode">Analyseur de documents</string>
+    <string name="subtitle_docs_mode">Importez un fichier PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx) ou texte pour obtenir un résumé structuré, le traduire et poser des questions.</string>
+    <string name="action_pick_document">Importer un fichier</string>
+    <string name="hint_doc_question">Posez une question sur ce document…</string>
+    <string name="action_ask_doc">Analyser / Poser la question</string>
+    <string name="empty_docs_title">Aucun document importé</string>
+    <string name="empty_docs_body">Sélectionnez un fichier PDF, Word, Excel ou PowerPoint (max 20 Mo) pour extraire les points clés et les traduire à haute voix.</string>
+
+    <!-- Google Maps Explorer -->
+    <string name="title_maps_mode">Exploration Google Maps</string>
+    <string name="subtitle_maps_mode">Posez une question sur des lieux, itinéraires locaux ou services à proximité, avec sources vérifiées Google Maps et lecture vocale traduite.</string>
+    <string name="hint_maps_query">Ex. : Pharmacies ou cafés calmes près de Gare de Lyon, Paris…</string>
+    <string name="action_search_places">Rechercher avec Google Maps</string>
+    <string name="action_open_in_maps">Ouvrir dans Google Maps</string>
+    <string name="label_maps_attribution">Google Maps</string>
+    <string name="label_maps_sources">Sources Google Maps</string>
+    <string name="empty_maps_title">Découvrez un lieu dans votre langue</string>
+    <string name="empty_maps_body">Interrogez Gemini avec l\'ancrage Google Maps pour trouver des adresses réelles, traduire les recommandations et les écouter.</string>
+
+    <!-- History & Settings -->
+    <string name="title_history">Historique &amp; Paramètres</string>
+    <string name="tab_all">Tout</string>
+    <string name="tab_favorites">Favoris</string>
+    <string name="action_clear_history">Vider l\'historique</string>
+    <string name="empty_history_title">Aucune traduction enregistrée</string>
+    <string name="empty_history_body">Vos traductions synchronisées apparaîtront ici sur tous vos appareils.</string>
+    <string name="label_audio_engine_settings">Paramètres du moteur vocal</string>
+</resources>
